@@ -66,7 +66,7 @@ function scanDeck(files){run('덱 인식 중…',async()=>{
 })}
 function scanHand(f){run('첫 패 인식 중…',async()=>{
  const d=data().decks.at(-1);
- const r=await ai(`마스터 듀얼 듀얼 시작 첫 패 화면이다. 패의 카드를 식별하고 각 역할을 ${Object.keys(ROLES)} 중 하나로 정해 {"hand":[{"name":"","role":""}]}로 답해라. 내 덱 목록: ${d?lines(d.cards):'없음}`,[f]);
+ const r=await ai('마스터 듀얼 듀얼 시작 첫 패 화면이다. 패의 카드를 식별하고 각 역할을 '+Object.keys(ROLES)+' 중 하나로 정해 {"hand":[{"name":"","role":""}]}로 답해라. 내 덱 목록: '+(d?lines(d.cards):'없음'),[f]);
  F.hand=(r.hand||[]).map(c=>({name:String(c.name),role:ROLES[c.role]?c.role:'말림'}));
 })}
 const THEMES={'빛과 어둠의 의식':['빛둠','빛과어둠','블랙카오스','카오스솔저','마인드셔플','초마검사','스컬데몬','그리포'],'드래곤테일':['드래곤테일','드테','파이메나','무루루','알자리온','케투'],'삼환마':['환마','실락원','우리아','하몬','라비엘'],'아르토메기아':['아르토','논피니토'],'엘펜노츠':['엘펜','펜노츠','루키나','레기나'],'위치크래프트':['위치크','발푸르기스','베르매직'],'육화':['육화'],'열차':['열차','구스타프'],'M∀LICE':['M∀LICE','맬리스','멜리스','마리스'],'섬도희':['섬도'],'블랙 매지션':['블랙매지션','블매'],'미츠루기':['미츠루기','미추루기'],'라이제올':['라이제올'],'킬러튠':['킬러튠','킬튠'],'블리츠크리크':['블리츠'],'초중무사':['초중무사'],'스네이크아이':['스네이크아이','스네아'],'천배룡':['천배'],'푸른 눈':['푸른눈','백석','청안','블루아이즈'],'유벨':['유벨'],'티아라멘츠':['티아라'],'라뷰린스':['라뷰'],'엘드리치':['엘드리치'],'퓨어리':['퓨어리'],'젬나이트':['젬나이트'],'오르페골':['오르페골']};
@@ -137,7 +137,7 @@ function render(){
  $('#nav').innerHTML=[['record','듀얼 기록'],['deck','내 덱'],['stats','분석']].map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')+`<button data-act="demo">${demo?'예시 닫기':'예시 데이터 보기'}</button><button data-act="export">백업 저장</button><label class="file">백업 불러오기<input type="file" accept=".json" id="imp"></label>`;
  $('#view').innerHTML=views[tab]();
 }
-function makeDemo(){const opp=['스네이크아이','천배룡','백룡','맬리스'];return{chips:[],decks:[],matches:Array.from({length:16},(_,i)=>{const r=i%3?'승':'패';return{id:'d'+i,result:r,turn:i%2?'선공':'후공',coin:i%4?'승':'패',dp:r==='승'?1000:-500,min:6+i%5,opp:opp[i%4],cause:r==='승'?'전개 성공':'패 말림',hits:i%2?['하루 우라라']:i%5?[]:['증식의 G'],hand:[{name:'예시 카드',role:i%6?'초동':'말림'}]}})}
+function makeDemo(){const opp=['스네이크아이','천배룡','백룡','맬리스'];return{chips:[],decks:[],matches:Array.from({length:16},(_,i)=>{const r=i%3?'승':'패';return{id:'d'+i,result:r,turn:i%2?'선공':'후공',coin:i%4?'승':'패',dp:r==='승'?1000:-500,min:6+i%5,opp:opp[i%4],cause:r==='승'?'전개 성공':'패 말림',hits:i%2?['하루 우라라']:i%5?[]:['증식의 G'],hand:[{name:'예시 카드',role:i%6?'초동':'말림'}]}})}}
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab)tab=d.tab;
